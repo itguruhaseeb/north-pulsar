@@ -209,14 +209,14 @@ page("app/privacy/index.html",
 <p>All of it is removed when you delete the app, or from Settings, "Erase everything on this phone".</p>
 
 <h2>What leaves your phone</h2>
-<p>In this version, exactly one thing, and only when you ask for it:</p>
+<p>Some optional features contact other services when you use them.</p>
 <ul>
-<li><strong>A job posting link.</strong> If you paste a link to a posting, the app fetches that page once so it can read the posting. The request carries the link and nothing else. Your resume, your stories and your role never go with it. Paste the posting text instead and no request is made at all.</li>
+<li><strong>A job posting link.</strong> If you paste a link to a posting, the app fetches that page once so it can read the posting. The website receives the URL, including any parameters in the link, and standard connection information such as your IP address. NorthPulsar does not attach your saved résumé, stories or role. Paste the posting text instead and no request is made at all.</li>
 </ul>
-<p>Two features use Apple's own on-device services:</p>
+<p>Drafting and speech recognition work differently.</p>
 <ul>
 <li><strong>Drafting.</strong> On an iPhone with Apple Intelligence, drafts are written on the phone by Apple's on-device model from your own words. Nothing is sent anywhere. Without Apple Intelligence, the app sorts your words into the boxes itself.</li>
-<li><strong>Recording an answer in a mock, or dictating a story.</strong> Speech is turned into text by the Speech framework, on the phone when your iPhone supports on-device recognition. On older iPhones, or for some languages, Apple's speech recognition service processes the audio under Apple's privacy terms. The app itself never stores or transmits the audio.</li>
+<li><strong>Recording an answer in a mock, or dictating a story.</strong> Speech is turned into text by the Speech framework, on the phone when your iPhone supports on-device recognition. On older iPhones, or for some languages, Apple's speech recognition service processes the audio under Apple's privacy terms. NorthPulsar does not save audio or send it to a NorthPulsar server.</li>
 </ul>
 <p>A future version may offer to draft from a resume line using a NorthPulsar service. If it does, it will ask first, send only that one line and your target role, and this policy will be updated before that version ships.</p>
 
