@@ -18,8 +18,8 @@ mark_tpl = (here / "_mark.svg").read_text().strip()
 
 # The mark ships in two keyings from one source: true brand blue on light
 # surfaces, and a reversed light version for the dark hero band.
-BRAND = mark_tpl.format(A="#3E88D1", B="#4E95D6")
-mark = mark_tpl.format(A="#FFFFFF", B="#BDD9F2")
+BRAND = mark_tpl.format(A="#16548D", B="#4E95D6")
+mark = mark_tpl.format(A="#9CD9FF", B="#BDD9F2")
 
 HEAD = """<!doctype html>
 <html lang="en">
@@ -49,8 +49,8 @@ FOOT = """<footer>
 <a href="/app/privacy">Privacy policy</a>
 <a href="mailto:info@northpulsar.com">info@northpulsar.com</a>
 </nav>
-<p>NorthPulsar is an independent iPhone app. Everything goes through
-<a href="mailto:info@northpulsar.com">info@northpulsar.com</a>.<br>
+<p>Interview and leadership coaching by Haseeb Afsar.
+<a href="mailto:info@northpulsar.com">info@northpulsar.com</a><br>
 Copyright 2026 NorthPulsar. All rights reserved.</p>
 </div>
 </footer>
@@ -115,51 +115,13 @@ def step(name, alt, heading, body, flip=False):
     return (f'<div class="{side}">\n{picture}\n<div class="step-body">\n'
             f'<h3>{heading}</h3>\n<p>{body}</p>\n</div>\n</div>')
 
-page("index.html",
-     "NorthPulsar",
-     "Behavioral interview preparation, built by an ex Amazon Bar Raiser. The NorthPulsar iPhone app scores your stories, drills them under pressure and tracks every loop to the offer, all on your own phone.",
-     "/",
-     f"""<header class="{HERO}">
-<div class="wrap">
-<div class="copy">
-{MARK}
-<h1>NorthPulsar</h1>
-<p>Find your north on the interview loop. Behavioral preparation that works from your own experience, not from a script somebody else wrote.</p>
-</div>
-{shot("home", "The NorthPulsar home screen, showing readiness for the active job and which competencies are covered")}
-</div>
-</header>
-<main class="wrap">
-
-<p class="lede">Most people walk into a behavioral loop with good stories and no way to find them under pressure. NorthPulsar turns your resume into a scored story bank, shows you which competencies you cannot evidence yet, and drills retrieval until the right story arrives before you need it.</p>
-
-<h2>The iPhone app</h2>
-<p>NorthPulsar for iPhone turns your own history into a story bank you can actually reach for in the room, then walks the loop with you from the recruiter screen to the offer call.</p>
-
-{step("stories", "The story bank, each story scored and tagged with the competency it carries", "Build the bank", "Import your resume and NorthPulsar drafts each achievement into a STAR story, scores how strong it is, and shows which competencies you have no evidence for yet. Drafting runs on the phone with Apple Intelligence, and it moves your own words into place rather than inventing an achievement you did not have. You can type or speak every field.")}
-
-{step("mock", "A mock question with the clock running on how long it takes to find a story", "Practice under pressure", "Mocks ask one question at a time. Type or record an answer, and the app times how long you took to find the story, then tells you which signals held up and which did not. Every mock is kept, so the next one is measured against the last.", flip=True)}
-
-{step("jobs", "The Jobs tab, with every role being pursued and one marked active", "Run the loop", "Add every job you are going for and mark one active. Each job carries its posting, its pay band and its rounds. Log the status of each round with your notes or a call transcript, and the app reads the trend toward an offer or a rejection.")}
-
-{step("brief", "A single job opened to its rounds, each with its status and the trend read off them", "Land it", "A rejection becomes a debrief of what held up and what did not, so the next loop starts further along. An offer becomes a plan: where the number sits in the range, what to lead with, what to negotiate and in what order, and what to say on the call.", flip=True)}
-
-<h2>Nothing leaves your phone</h2>
-<p>There is no account and no sign in. Your stories, your resume, your practice history and your offer numbers are stored in the app's own container on your device and are never sent to a server. Drafting runs on the phone using Apple Intelligence where the device supports it.</p>
-<p class="meta">The one exception, and only when you ask for it: if you paste a link to a job posting, the app fetches that page once so it can read the posting. Paste the text instead and no request is made at all. The full detail is in the <a href="/app/privacy">privacy policy</a>.</p>
-
-<h2>Who builds it</h2>
-<p>NorthPulsar is built by a former <strong>Amazon Bar Raiser</strong>, the interviewer brought into hiring loops specifically to judge whether a candidate is ready, with the final say on more than 200 engineering hires in that role.</p>
-<p>Outside the loop, that work has meant mentoring more than 500 people into new roles directly, and over 700 more through programs including ADP and Breakthrough Tech. The day job is running engineering for a content platform used by millions.</p>
-<p>The app is that loop, run from the other side of the table, put in your pocket.</p>
-<p>The builder stays unnamed on purpose. Everything here goes through <a href="mailto:info@northpulsar.com">info@northpulsar.com</a>.</p>
-
-<h2>Status</h2>
-<p>NorthPulsar for iPhone is in private beta on TestFlight. It is not yet on the App Store.</p>
-<p><a class="btn" href="mailto:info@northpulsar.com?subject=NorthPulsar%20beta">Ask about the beta</a></p>
-
-</main>
-""")
+page("index.html", "NorthPulsar | Interview and leadership coaching",
+     "Practice interviews, refine your résumé and prepare for promotion with Haseeb Afsar, a former Amazon Bar Raiser.", "/",
+     (here / "home.html").read_text().format(
+         BRAND=BRAND,
+         contact="mailto:info@northpulsar.com?subject=MOCK%20%E2%80%94%20Interview%20request&amp;body=Target%20role%3A%20%0AInterview%20date%3A%20%0A",
+         rings="".join(f'<ellipse rx="192" ry="{i}"/>' for i in range(32, 124, 12)),
+         phone=shot("home", "NorthPulsar interview readiness screen")))
 
 page("app/index.html",
      "Support, NorthPulsar for iPhone",

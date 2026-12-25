@@ -70,3 +70,47 @@ footer a{color:var(--muted)}
 footer nav{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;margin-bottom:.75rem}
 footer nav a{color:var(--accent)}
 .back{display:inline-block;font-size:.9375rem;margin-bottom:1.5rem}
+
+/* Meridian */
+.hero{background:#0a1b30}
+.meridian{--blue:#16548d;--mid:#0a1b30;--paper:#fbf7ed;background:var(--paper);color:var(--mid);font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+.meridian :is(nav,section){display:flex;align-items:center;gap:2rem;justify-content:space-between;padding:clamp(3rem,7vw,7rem) max(6vw,(100vw - 1140px)/2)}
+.meridian nav{font-size:.93rem;padding-block:1.5rem;border-bottom:1px solid #0a1b3020}
+.meridian a{color:inherit;font-weight:600;text-underline-offset:.35em}
+.meridian nav a{text-decoration:none}
+.meridian nav a:hover{text-decoration:underline}
+.meridian .word{display:flex;align-items:center;margin-right:auto;font-size:1.46rem;letter-spacing:-.05em;font-weight:760;gap:.5rem}
+.word .mark{width:2rem;height:2rem}
+.meridian :is(h1,h2){font-family:Georgia,serif;color:inherit;letter-spacing:-.045em;font-weight:400;line-height:1.04}
+.meridian h1{font-size:clamp(3rem,5.8vw,5.65rem)}
+.meridian em{color:var(--blue)}
+.meridian p{max-width:33rem;margin:1.5rem 0 1.85rem;line-height:1.6}
+.meridian .intro{overflow:hidden}
+.intro p{font-size:clamp(1.06rem,1.5vw,1.25rem)}
+.meridian .action{display:inline-flex;gap:1.5rem;border-radius:4rem;padding:1rem 1.5rem;color:white;background:var(--mid);text-decoration:none;font-size:1rem}
+.meridian .action:hover{background:var(--blue)}
+.meridian small{display:block;letter-spacing:.11em;font-size:.74rem;font-weight:600;text-transform:uppercase}
+.intro small{letter-spacing:normal;text-transform:none;font-weight:400;font-size:.88rem;margin-top:.8rem}
+.meridian .orbit{width:38%;flex:none;color:var(--blue)}
+.meridian .lesson{background:var(--mid);color:var(--paper)}
+.meridian .lesson :is(em,a,small){color:#9cd9ff}
+.meridian h2{font-size:clamp(2rem,3.6vw,3.6rem);margin:1.45rem 0 0}
+.meridian h2+h2{margin-top:.32rem}
+.meridian .lesson>div:last-child{max-width:42%}
+.meridian .offers{align-items:flex-start;gap:6vw;border-bottom:1px solid #0a1b3020}
+.meridian article{flex:1}
+.meridian :is(article,.practice) :is(small,a){color:var(--blue)}
+.meridian .practice{justify-content:space-evenly}
+.meridian .shot{width:min(225px,65vw);padding:5px}
+@media(max-width:750px){
+.meridian :is(.intro,.lesson,.offers,.practice){flex-direction:column;align-items:flex-start}
+.meridian nav{gap:1rem;font-size:.8rem}
+.meridian .word{font-size:1.15rem;gap:.25rem}
+.word .mark{width:1.45rem;height:1.45rem}
+.meridian h1{font-size:clamp(2rem,9.85vw,4rem)}
+.meridian .lesson>div:last-child{max-width:none}
+.meridian .orbit{display:none}
+.meridian .shot{align-self:center}
+.meridian nav a:nth-child(2){display:none}
+.meridian .action{font-size:.92rem;gap:.8rem}
+}
