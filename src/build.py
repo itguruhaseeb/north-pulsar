@@ -191,7 +191,7 @@ page("app/privacy/index.html",
 {MARK}
 <p class="eyebrow">NorthPulsar for iPhone</p>
 <h1>Privacy policy</h1>
-<p>Last updated 18 September 2026</p>
+<p>Last updated 25 December 2026</p>
 </div>
 </header>
 <main class="wrap">
